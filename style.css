@@ -1,0 +1,223 @@
+/* ============================================
+   Custom properties (from style-guide.md)
+============================================ */
+:root {
+  --white:     hsl(0, 0%, 100%);
+
+  --stone-100: hsl(30, 54%, 90%);
+  --stone-150: hsl(30, 18%, 87%);
+  --stone-600: hsl(30, 10%, 34%);
+  --stone-900: hsl(24, 5%, 18%);
+
+  --brown-800: hsl(14, 45%, 36%);
+
+  --rose-800:  hsl(332, 51%, 32%);
+  --rose-50:   hsl(330, 100%, 98%);
+
+  --font-serif: "Young Serif", serif;
+  --font-sans:  "Outfit", sans-serif;
+}
+
+/* ============================================
+   Reset / base
+============================================ */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-sans);
+  font-size: 1rem;          /* 16px */
+  font-weight: 400;
+  line-height: 1.6;
+  color: var(--stone-600);
+  background-color: var(--stone-100);
+  -webkit-font-smoothing: antialiased;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+ul,
+ol {
+  padding-left: 1.5rem;
+}
+
+li {
+  padding-left: 1rem;
+  margin-bottom: 0.5rem;
+}
+
+li::marker {
+  color: var(--brown-800);
+}
+
+li:last-child {
+  margin-bottom: 0;
+}
+
+strong {
+  font-weight: 700;
+  color: var(--stone-600);
+}
+
+hr {
+  border: 0;
+  border-top: 1px solid var(--stone-150);
+}
+
+/* ============================================
+   Recipe card
+============================================ */
+.recipe {
+  background-color: var(--white);
+  max-width: 736px;
+  margin-inline: auto;
+}
+
+.recipe__image {
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+}
+
+.recipe__content {
+  padding: 2.5rem 2rem;       /* mobile */
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.recipe__title {
+  font-family: var(--font-serif);
+  font-size: 2.25rem;         /* 36px on mobile */
+  font-weight: 400;
+  line-height: 1;
+  color: var(--stone-900);
+}
+
+.recipe__intro {
+  /* default body styles */
+}
+
+/* ============================================
+   Preparation time block
+============================================ */
+.prep-time {
+  background-color: var(--rose-50);
+  border-radius: 12px;
+  padding: 1.5rem;
+}
+
+.prep-time__title {
+  font-family: var(--font-sans);
+  font-size: 1.25rem;         /* 20px */
+  font-weight: 600;
+  color: var(--rose-800);
+  margin-bottom: 1rem;
+}
+
+.prep-time__list li::marker {
+  color: var(--rose-800);
+}
+
+/* ============================================
+   Section (Ingredients / Instructions / Nutrition)
+============================================ */
+.section__title {
+  font-family: var(--font-serif);
+  font-size: 1.75rem;         /* 28px */
+  font-weight: 400;
+  color: var(--brown-800);
+  line-height: 1;
+  margin-bottom: 1.25rem;
+}
+
+.section__list--ordered li::marker {
+  font-weight: 700;
+}
+
+.section__text {
+  margin-bottom: 1.5rem;
+}
+
+/* ============================================
+   Nutrition table
+============================================ */
+.nutrition {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.nutrition tr {
+  border-bottom: 1px solid var(--stone-150);
+}
+
+.nutrition tr:last-child {
+  border-bottom: 0;
+}
+
+.nutrition th,
+.nutrition td {
+  padding: 0.75rem 2rem;
+  text-align: left;
+  font-weight: 400;
+}
+
+.nutrition th {
+  width: 50%;
+  color: var(--stone-600);
+}
+
+.nutrition td {
+  color: var(--brown-800);
+  font-weight: 700;
+}
+
+/* ============================================
+   Attribution
+============================================ */
+.attribution {
+  font-size: 0.6875rem;
+  text-align: center;
+  padding: 1rem;
+}
+
+.attribution a {
+  color: hsl(228, 45%, 44%);
+}
+
+/* ============================================
+   Desktop ( >= 768px )
+============================================ */
+@media (min-width: 768px) {
+  body {
+    padding: 7.75rem 2rem 7.75rem;
+  }
+
+  .recipe {
+    border-radius: 24px;
+    padding: 2.5rem;
+  }
+
+  .recipe__image {
+    border-radius: 12px;
+  }
+
+  .recipe__content {
+    padding: 2.5rem 0 0;
+  }
+
+  .recipe__title {
+    font-size: 2.5rem;        /* 40px */
+  }
+}
